@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>ShopNow - Offers</title>
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f8f8;
+    color: #333;
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+
+    width: 100%;
+
+    min-height: 65px;
+
+    padding: 12px 5%;
+
+    background: white;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    box-shadow:
+        0 3px 10px rgba(0,0,0,0.12);
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+}
+
+
+/* LOGO */
+
+.logo {
+
+    font-size: clamp(20px, 3vw, 26px);
+
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.logo span {
+    color: #ff0077;
+}
+
+
+/* NAV LINKS */
+
+.nav-links {
+
+    list-style: none;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: clamp(12px, 2.5vw, 25px);
+}
+
+.nav-links a {
+
+    color: #333;
+
+    text-decoration: none;
+
+    font-size: 16px;
+
+    font-weight: 500;
+
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links .active {
+
+    color: #ff0077;
+}
+
+
+/* CART */
+
+.cart {
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+}
+
+
+/* MENU BUTTON */
+
+.menu-toggle {
+
+    display: none;
+
+    font-size: 28px;
+
+    cursor: pointer;
+
+    user-select: none;
+}
+
+
+/* =========================
+   HERO OFFER SECTION
+========================= */
+
+.hero-offer {
+
+    width: 100%;
+
+    min-height: 330px;
+
+    background:
+        linear-gradient(
+            to right,
+            #ff0077,
+            #ffc300
+        );
+
+    color: white;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 50px 20px;
+}
+
+
+.hero-offer h1 {
+
+    font-size: clamp(
+        30px,
+        6vw,
+        48px
+    );
+
+    letter-spacing: 1px;
+
+    line-height: 1.2;
+
+    max-width: 900px;
+}
+
+
+.hero-offer p {
+
+    font-size: clamp(
+        15px,
+        2.5vw,
+        18px
+    );
+
+    margin: 15px 0 20px;
+
+    line-height: 1.5;
+}
+
+
+/* SHOP BUTTON */
+
+.shop-btn {
+
+    background: white;
+
+    color: #ff0077;
+
+    border: none;
+
+    padding: 12px 25px;
+
+    font-size: 17px;
+
+    cursor: pointer;
+
+    border-radius: 25px;
+
+    transition: 0.3s;
+}
+
+.shop-btn:hover {
+
+    background: #ffe5f2;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   IMAGE SCROLLER
+========================= */
+
+.scroller-box {
+
+    width: 100%;
+
+    overflow: hidden;
+
+    background: white;
+
+    padding: 20px 0;
+}
+
+
+.scroller-track {
+
+    display: flex;
+
+    gap: 20px;
+
+    width: max-content;
+
+    animation:
+        scroll-left 20s linear infinite;
+}
+
+
+.scroller-track img {
+
+    width:
+        clamp(180px, 25vw, 300px);
+
+    height:
+        clamp(130px, 20vw, 220px);
+
+    border-radius: 12px;
+
+    object-fit: cover;
+
+    flex-shrink: 0;
+
+    transition: 0.3s;
+}
+
+
+.scroller-track img:hover {
+
+    transform: scale(1.04);
+}
+
+
+/* SCROLL ANIMATION */
+
+@keyframes scroll-left {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+
+}
+
+
+/* =========================
+   OFFERS SECTION
+========================= */
+
+.offers {
+
+    width: 100%;
+
+    padding:
+        clamp(30px, 6vw, 60px)
+        5%;
+
+    text-align: center;
+}
+
+
+.offers h2 {
+
+    font-size:
+        clamp(24px, 4vw, 32px);
+
+    margin-bottom:
+        clamp(25px, 5vw, 40px);
+}
+
+
+/* OFFER GRID */
+
+.offer-grid {
+
+    width: 100%;
+
+    max-width: 1200px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(250px, 1fr)
+        );
+
+    gap:
+        clamp(15px, 3vw, 25px);
+}
+
+
+/* =========================
+   OFFER CARD
+========================= */
+
+.offer-card {
+
+    background: white;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 4px 12px rgba(0,0,0,0.1);
+
+    transition: 0.3s;
+
+    width: 100%;
+}
+
+
+.offer-card:hover {
+
+    transform:
+        translateY(-8px);
+
+    box-shadow:
+        0 8px 20px
+        rgba(0,0,0,0.15);
+}
+
+
+/* OFFER IMAGE */
+
+.offer-card img {
+
+    width: 100%;
+
+    height:
+        clamp(200px, 25vw, 270px);
+
+    object-fit: cover;
+
+    display: block;
+}
+
+
+/* OFFER INFORMATION */
+
+.offer-info {
+
+    padding: 20px;
+}
+
+
+.offer-info h3 {
+
+    font-size:
+        clamp(17px, 2.5vw, 20px);
+
+    margin-bottom: 8px;
+}
+
+
+.offer-info p {
+
+    color: #ff5722;
+
+    font-size: 16px;
+
+    margin: 10px 0 15px;
+
+    font-weight: 600;
+}
+
+
+/* OFFER BUTTON */
+
+.offer-btn {
+
+    background: #ff0077;
+
+    color: white;
+
+    border: none;
+
+    padding: 10px 20px;
+
+    cursor: pointer;
+
+    border-radius: 20px;
+
+    font-size: 14px;
+
+    transition: 0.3s;
+}
+
+
+.offer-btn:hover {
+
+    background: #d10064;
+
+    transform: scale(1.03);
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 900px) {
+
+    .navbar {
+
+        padding:
+            12px 4%;
+    }
+
+    .nav-links {
+
+        gap: 15px;
+    }
+
+    .offer-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+
+    /* NAVBAR */
+
+    .navbar {
+
+        min-height: 60px;
+
+        padding:
+            12px 20px;
+
+        position: relative;
+    }
+
+
+    /* HAMBURGER */
+
+    .menu-toggle {
+
+        display: block;
+    }
+
+
+    /* MOBILE MENU */
+
+    .nav-links {
+
+        display: none;
+
+        position: absolute;
+
+        top: 60px;
+
+        right: 15px;
+
+        width: 200px;
+
+        background: white;
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 0;
+
+        padding: 10px 0;
+
+        border-radius: 10px;
+
+        box-shadow:
+            0 5px 20px
+            rgba(0,0,0,0.2);
+
+        z-index: 1000;
+    }
+
+
+    .nav-links.show-menu {
+
+        display: flex;
+    }
+
+
+    .nav-links li {
+
+        width: 100%;
+    }
+
+
+    .nav-links a {
+
+        display: block;
+
+        width: 100%;
+
+        padding: 12px 20px;
+    }
+
+
+    .nav-links a:hover {
+
+        background: #fff0f6;
+    }
+
+
+    /* CART */
+
+    .cart {
+
+        margin-left: auto;
+
+        margin-right: 15px;
+
+        font-size: 16px;
+    }
+
+
+    /* HERO */
+
+    .hero-offer {
+
+        min-height: 280px;
+
+        padding:
+            40px 20px;
+    }
+
+
+    .hero-offer h1 {
+
+        font-size: 32px;
+    }
+
+
+    .hero-offer p {
+
+        font-size: 15px;
+    }
+
+
+    /* SCROLLER */
+
+    .scroller-track {
+
+        gap: 15px;
+
+        animation-duration: 18s;
+    }
+
+
+    .scroller-track img {
+
+        width: 190px;
+
+        height: 140px;
+    }
+
+
+    /* OFFERS */
+
+    .offers {
+
+        padding:
+            35px 20px;
+    }
+
+
+    .offer-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 15px;
+    }
+
+
+    .offer-info {
+
+        padding: 15px;
+    }
+
+}
+
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 520px) {
+
+
+    .logo {
+
+        font-size: 20px;
+    }
+
+
+    .cart {
+
+        font-size: 15px;
+
+        margin-right: 10px;
+    }
+
+
+    .menu-toggle {
+
+        font-size: 25px;
+    }
+
+
+    /* HERO */
+
+    .hero-offer {
+
+        min-height: 240px;
+
+        padding:
+            35px 15px;
+    }
+
+
+    .hero-offer h1 {
+
+        font-size: 27px;
+    }
+
+
+    .hero-offer p {
+
+        font-size: 14px;
+
+        margin: 12px 0 18px;
+    }
+
+
+    .shop-btn {
+
+        padding:
+            10px 20px;
+
+        font-size: 15px;
+    }
+
+
+    /* SCROLL IMAGES */
+
+    .scroller-track img {
+
+        width: 160px;
+
+        height: 120px;
+    }
+
+
+    /* ONE CARD PER ROW */
+
+    .offer-grid {
+
+        grid-template-columns: 1fr;
+
+        max-width: 380px;
+
+        margin: auto;
+    }
+
+
+    .offer-card img {
+
+        height: 220px;
+    }
+
+}
+
+
+/* =========================
+   VERY SMALL MOBILE
+========================= */
+
+@media (max-width: 320px) {
+
+
+    .navbar {
+
+        padding:
+            10px 12px;
+    }
+
+
+    .logo {
+
+        font-size: 18px;
+    }
+
+
+    .cart {
+
+        font-size: 14px;
+    }
+
+
+    .hero-offer h1 {
+
+        font-size: 24px;
+    }
+
+
+    .hero-offer p {
+
+        font-size: 13px;
+    }
+
+
+    .offer-card img {
+
+        height: 200px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        Shop<span>Now</span>
+
+    </div>
+
+
+    <ul class="nav-links">
+
+        <li>
+            <a href="index.html">
+                Home
+            </a>
+        </li>
+
+        <li>
+            <a href="products.html">
+                Products
+            </a>
+        </li>
+
+        <li>
+            <a
+                class="active"
+                href="offers.html">
+
+                Offers
+
+            </a>
+        </li>
+
+        <li>
+            <a href="contactshop.html">
+                Contact
+            </a>
+        </li>
+
+    </ul>
+
+
+    <div class="cart">
+
+        🛒
+
+    </div>
+
+
+    <div
+        class="menu-toggle"
+        id="menu-btn">
+
+        ☰
+
+    </div>
+
+</nav>
+
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero-offer">
+
+    <h1>
+        Exclusive Deals Just for You
+    </h1>
+
+    <p>
+        Grab the best offers before they're gone!
+    </p>
+
+    <button class="shop-btn"
+            onclick="goToProducts()">
+
+        Shop Now
+
+    </button>
+
+</section>
+
+
+
+<!-- =========================
+     IMAGE SCROLLER
+========================= -->
+
+<div class="scroller-box">
+
+    <div class="scroller-track">
+
+
+        <img
+        src="https://img.tatacliq.com/images/i10/437Wx649H/MP000000016613560_437Wx649H_202302211708341.jpeg"
+        alt="Product">
+
+
+        <img
+        src="https://m.media-amazon.com/images/I/81UjoIfQ6iL._AC_SL1500_.jpg"
+        alt="Product">
+
+
+        <img
+        src="https://img.freepik.com/premium-photo/different-color-small-handbags_1059430-72866.jpg"
+        alt="Product">
+
+
+        <img
+        src="https://img.tatacliq.com/images/i10/437Wx649H/MP000000016613560_437Wx649H_202302211708341.jpeg"
+        alt="Product">
+
+
+        <!-- DUPLICATE -->
+
+        <img
+        src="https://img.tatacliq.com/images/i10/437Wx649H/MP000000016613560_437Wx649H_202302211708341.jpeg"
+        alt="Product">
+
+
+        <img
+        src="https://m.media-amazon.com/images/I/81UjoIfQ6iL._AC_SL1500_.jpg"
+        alt="Product">
+
+
+        <img
+        src="https://img.freepik.com/premium-photo/different-color-small-handbags_1059430-72866.jpg"
+        alt="Product">
+
+
+        <img
+        src="https://img.tatacliq.com/images/i10/437Wx649H/MP000000016613560_437Wx649H_202302211708341.jpeg"
+        alt="Product">
+
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     OFFERS
+========================= -->
+
+<section class="offers">
+
+
+    <h2>
+        Today's Hot Offers
+    </h2>
+
+
+    <div class="offer-grid">
+
+
+        <!-- OFFER 1 -->
+
+        <div class="offer-card">
+
+            <img
+            src="https://cf.shopee.com.br/file/sg-11134201-22090-y5xnug90lwhv3e"
+            alt="Smartwatch">
+
+
+            <div class="offer-info">
+
+                <h3>
+                    Smartwatch Series 7
+                </h3>
+
+                <p>
+                    Flat 40% Off
+                </p>
+
+                <button
+                    class="offer-btn"
+                    onclick="grabDeal('Smartwatch Series 7')">
+
+                    Grab Deal
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- OFFER 2 -->
+
+        <div class="offer-card">
+
+            <img
+            src="https://static.independent.co.uk/2023/02/24/11/sony%20headphones%20copy.jpg"
+            alt="Wireless Headphones">
+
+
+            <div class="offer-info">
+
+                <h3>
+                    Wireless Headphones
+                </h3>
+
+                <p>
+                    Buy 1 Get 1 Free
+                </p>
+
+                <button
+                    class="offer-btn"
+                    onclick="grabDeal('Wireless Headphones')">
+
+                    Grab Deal
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- OFFER 3 -->
+
+        <div class="offer-card">
+
+            <img
+            src="https://worldwiseusa.com/wp-content/uploads/2015/06/11_2015-06-18stocklot-offers.jpg"
+            alt="Sports Shoes">
+
+
+            <div class="offer-info">
+
+                <h3>
+                    Sports Shoes
+                </h3>
+
+                <p>
+                    Up to 60% Off
+                </p>
+
+                <button
+                    class="offer-btn"
+                    onclick="grabDeal('Sports Shoes')">
+
+                    Grab Deal
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+
+/* MOBILE MENU */
+
+const menuBtn =
+    document.getElementById("menu-btn");
+
+const navLinks =
+    document.querySelector(".nav-links");
+
+
+menuBtn.addEventListener(
+    "click",
+    function () {
+
+        navLinks.classList.toggle(
+            "show-menu"
+        );
+
+    }
+);
+
+
+/* CLOSE MOBILE MENU */
+
+const links =
+    document.querySelectorAll(
+        ".nav-links a"
+    );
+
+
+links.forEach(function(link) {
+
+    link.addEventListener(
+        "click",
+        function() {
+
+            navLinks.classList.remove(
+                "show-menu"
+            );
+
+        }
+    );
+
+});
+
+
+/* SHOP NOW BUTTON */
+
+function goToProducts() {
+
+    window.location.href =
+        "products.html";
+
+}
+
+
+/* GRAB DEAL BUTTON */
+
+function grabDeal(product) {
+
+    alert(
+        "🎉 Great Choice!\n\n" +
+        product +
+        " deal selected."
+    );
+
+}
+
+</script>
+
+
+</body>
+</html>
