@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ShopNow - Contact Us</title>
+
+<style>
+
+/* =========================
+   BASIC RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#f8f8f8;
+    color:#333;
+    overflow-x:hidden;
+}
+
+
+/* =========================
+   NAVIGATION BAR
+========================= */
+
+.navbar{
+    width:100%;
+    min-height:70px;
+    padding:15px clamp(15px, 4vw, 40px);
+
+    background:#ffffff;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+
+    position:relative;
+    z-index:1000;
+}
+
+
+/* LOGO */
+
+.logo{
+    font-size:clamp(20px, 2.5vw, 26px);
+    font-weight:700;
+    white-space:nowrap;
+}
+
+.logo span{
+    color:#ff0077;
+}
+
+
+/* NAV LINKS */
+
+.nav-links{
+    list-style:none;
+
+    display:flex;
+    align-items:center;
+
+    gap:clamp(15px, 2.5vw, 25px);
+}
+
+.nav-links li{
+    list-style:none;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#333;
+    font-size:clamp(14px, 1.5vw, 16px);
+    font-weight:500;
+
+    transition:0.3s;
+}
+
+.nav-links a:hover,
+.nav-links .active{
+    color:#ff0077;
+}
+
+
+/* CART */
+
+.cart{
+    font-size:20px;
+    cursor:pointer;
+    white-space:nowrap;
+}
+
+
+/* HAMBURGER */
+
+.menu-toggle{
+    display:none;
+    font-size:28px;
+    cursor:pointer;
+    user-select:none;
+}
+
+
+/* =========================
+   CONTACT HERO
+========================= */
+
+.contact-hero{
+
+    min-height:clamp(280px, 45vh, 500px);
+
+    background:
+    linear-gradient(
+        to right,
+        #ff0077,
+        #ffc300
+    );
+
+    color:white;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    flex-direction:column;
+
+    text-align:center;
+
+    padding:40px 20px;
+}
+
+
+.contact-hero h1{
+
+    font-size:clamp(32px, 6vw, 52px);
+
+    margin-bottom:12px;
+
+    line-height:1.2;
+}
+
+
+.contact-hero p{
+
+    font-size:clamp(15px, 2vw, 20px);
+
+    max-width:700px;
+
+    line-height:1.6;
+}
+
+
+/* =========================
+   CONTACT MAIN CONTAINER
+========================= */
+
+.contact-container{
+
+    width:100%;
+    max-width:1200px;
+
+    margin:auto;
+
+    padding:clamp(30px, 6vw, 70px)
+            clamp(15px, 5vw, 40px);
+
+    display:grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    gap:clamp(25px, 5vw, 50px);
+}
+
+
+/* =========================
+   CONTACT FORM
+========================= */
+
+.contact-form{
+
+    width:100%;
+
+    background:#fff;
+
+    padding:clamp(20px, 4vw, 35px);
+
+    border-radius:12px;
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,0.1);
+}
+
+
+.contact-form h2{
+
+    font-size:clamp(22px, 3vw, 28px);
+
+    margin-bottom:20px;
+
+    color:#ff0077;
+}
+
+
+/* INPUTS */
+
+.contact-form input,
+.contact-form textarea{
+
+    width:100%;
+
+    padding:13px 14px;
+
+    margin:8px 0;
+
+    border-radius:6px;
+
+    border:1px solid #ccc;
+
+    font-size:16px;
+
+    outline:none;
+
+    resize:vertical;
+
+    transition:0.3s;
+}
+
+
+.contact-form input:focus,
+.contact-form textarea:focus{
+
+    border-color:#ff0077;
+
+    box-shadow:
+        0 0 0 2px rgba(255,0,119,0.1);
+}
+
+
+/* BUTTON */
+
+.contact-btn{
+
+    width:100%;
+
+    background:#ff0077;
+
+    color:white;
+
+    border:none;
+
+    padding:13px 20px;
+
+    cursor:pointer;
+
+    border-radius:6px;
+
+    font-size:16px;
+
+    margin-top:10px;
+
+    transition:0.3s;
+}
+
+
+.contact-btn:hover{
+
+    background:#d10064;
+
+    transform:translateY(-2px);
+}
+
+
+/* =========================
+   RIGHT SIDE
+========================= */
+
+.contact-info-box{
+
+    width:100%;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:20px;
+}
+
+
+/* INFO CARDS */
+
+.info-card{
+
+    width:100%;
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:10px;
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,0.1);
+
+    transition:0.3s;
+}
+
+
+.info-card:hover{
+
+    transform:translateY(-3px);
+
+}
+
+
+.info-card h3{
+
+    font-size:clamp(17px, 2vw, 20px);
+
+    margin-bottom:7px;
+}
+
+
+.info-card p{
+
+    color:#555;
+
+    font-size:15px;
+
+    line-height:1.6;
+
+    word-break:break-word;
+}
+
+
+/* =========================
+   MAP
+========================= */
+
+.map{
+
+    width:100%;
+
+    height:280px;
+
+    border-radius:10px;
+
+    border:none;
+
+    display:block;
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media(max-width:900px){
+
+    .contact-container{
+
+        grid-template-columns:1fr;
+
+        max-width:750px;
+    }
+
+    .contact-info-box{
+
+        width:100%;
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:768px){
+
+    .navbar{
+
+        min-height:65px;
+
+        padding:
+            12px
+            18px;
+    }
+
+
+    /* SHOW HAMBURGER */
+
+    .menu-toggle{
+
+        display:block;
+    }
+
+
+    /* HIDE NORMAL MENU */
+
+    .nav-links{
+
+        display:none;
+
+        position:absolute;
+
+        top:65px;
+
+        right:15px;
+
+        width:min(220px, calc(100vw - 30px));
+
+        background:white;
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:0;
+
+        padding:10px 0;
+
+        border-radius:10px;
+
+        box-shadow:
+            0 5px 20px rgba(0,0,0,0.2);
+    }
+
+
+    /* SHOW MENU */
+
+    .nav-links.show-menu{
+
+        display:flex;
+    }
+
+
+    .nav-links li{
+
+        width:100%;
+    }
+
+
+    .nav-links a{
+
+        display:block;
+
+        width:100%;
+
+        padding:12px 20px;
+    }
+
+
+    .nav-links a:hover{
+
+        background:#fff0f7;
+    }
+
+
+    /* HERO */
+
+    .contact-hero{
+
+        min-height:300px;
+
+        padding:30px 15px;
+    }
+
+
+    .contact-hero h1{
+
+        font-size:34px;
+    }
+
+
+    .contact-hero p{
+
+        font-size:16px;
+
+        max-width:500px;
+    }
+
+
+    /* MAIN CONTENT */
+
+    .contact-container{
+
+        grid-template-columns:1fr;
+
+        padding:
+            30px 15px;
+
+        gap:25px;
+    }
+
+
+    .contact-form{
+
+        padding:20px;
+    }
+
+
+    .contact-form h2{
+
+        font-size:23px;
+    }
+
+
+    .map{
+
+        height:230px;
+    }
+
+}
+
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media(max-width:480px){
+
+    .navbar{
+
+        padding:
+            12px 15px;
+    }
+
+
+    .logo{
+
+        font-size:20px;
+    }
+
+
+    .cart{
+
+        font-size:18px;
+    }
+
+
+    .menu-toggle{
+
+        font-size:26px;
+    }
+
+
+    .contact-hero{
+
+        min-height:260px;
+
+        padding:25px 15px;
+    }
+
+
+    .contact-hero h1{
+
+        font-size:29px;
+    }
+
+
+    .contact-hero p{
+
+        font-size:14px;
+    }
+
+
+    .contact-container{
+
+        padding:
+            25px 12px;
+    }
+
+
+    .contact-form{
+
+        padding:18px;
+    }
+
+
+    .contact-form input,
+    .contact-form textarea{
+
+        font-size:14px;
+
+        padding:12px;
+    }
+
+
+    .contact-btn{
+
+        font-size:15px;
+    }
+
+
+    .info-card{
+
+        padding:17px;
+    }
+
+
+    .info-card p{
+
+        font-size:14px;
+    }
+
+
+    .map{
+
+        height:200px;
+    }
+
+}
+
+
+/* =========================
+   VERY SMALL DEVICES
+========================= */
+
+@media(max-width:350px){
+
+    .logo{
+
+        font-size:18px;
+    }
+
+
+    .cart{
+
+        display:none;
+    }
+
+
+    .contact-hero h1{
+
+        font-size:26px;
+    }
+
+
+    .contact-form{
+
+        padding:15px;
+    }
+
+
+    .map{
+
+        height:180px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        Shop<span>Now</span>
+    </div>
+
+
+    <ul class="nav-links">
+
+        <li>
+            <a href="index.html">
+                Home
+            </a>
+        </li>
+
+        <li>
+            <a href="products.html">
+                Products
+            </a>
+        </li>
+
+        <li>
+            <a href="offers.html">
+                Offers
+            </a>
+        </li>
+
+        <li>
+            <a class="active" href="contactshop.html">
+                Contact
+            </a>
+        </li>
+
+    </ul>
+
+
+    <div class="cart">
+        🛒
+    </div>
+
+
+    <div class="menu-toggle" id="menu-btn">
+        ☰
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="contact-hero">
+
+    <h1>
+        Contact Us
+    </h1>
+
+    <p>
+        We're here to help! Reach out anytime.
+    </p>
+
+</section>
+
+
+<!-- =========================
+     CONTACT SECTION
+========================= -->
+
+<section class="contact-container">
+
+
+    <!-- CONTACT FORM -->
+
+    <div class="contact-form">
+
+        <h2>
+            Send Us a Message
+        </h2>
+
+
+        <form id="contactForm">
+
+            <input
+                type="text"
+                id="name"
+                placeholder="Your Name"
+                required
+            >
+
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Email Address"
+                required
+            >
+
+
+            <input
+                type="text"
+                id="subject"
+                placeholder="Subject"
+                required
+            >
+
+
+            <textarea
+                id="message"
+                rows="5"
+                placeholder="Write your message..."
+                required
+            ></textarea>
+
+
+            <button
+                type="submit"
+                class="contact-btn"
+            >
+                Send Message
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- CONTACT INFORMATION -->
+
+    <div class="contact-info-box">
+
+
+        <div class="info-card">
+
+            <h3>
+                📍 Address
+            </h3>
+
+            <p>
+                123 Market Street, Mumbai, India
+            </p>
+
+        </div>
+
+
+        <div class="info-card">
+
+            <h3>
+                📞 Phone
+            </h3>
+
+            <p>
+                +91 98765 43210
+            </p>
+
+        </div>
+
+
+        <div class="info-card">
+
+            <h3>
+                📧 Email
+            </h3>
+
+            <p>
+                support@shopnow.com
+            </p>
+
+        </div>
+
+
+        <!-- GOOGLE MAP -->
+
+        <iframe
+            class="map"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d241317.11609754132!2d72.74110165!3d19.0821978!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c630f8c58dd7%3A0x8b62ddb29e0d990!2sMumbai!5e0!3m2!1sen!2sin!4v1694030489379"
+            loading="lazy"
+            allowfullscreen>
+        </iframe>
+
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+/* MOBILE MENU */
+
+const menuBtn =
+    document.getElementById("menu-btn");
+
+const navLinks =
+    document.querySelector(".nav-links");
+
+
+menuBtn.addEventListener("click", function(){
+
+    navLinks.classList.toggle("show-menu");
+
+});
+
+
+/* CLOSE MENU AFTER CLICKING LINK */
+
+const links =
+    document.querySelectorAll(".nav-links a");
+
+
+links.forEach(function(link){
+
+    link.addEventListener("click", function(){
+
+        navLinks.classList.remove("show-menu");
+
+    });
+
+});
+
+
+/* CONTACT FORM */
+
+const contactForm =
+    document.getElementById("contactForm");
+
+
+contactForm.addEventListener("submit", function(event){
+
+    event.preventDefault();
+
+    const name =
+        document.getElementById("name").value;
+
+    alert(
+        "Thank you, " + name +
+        "! Your message has been submitted successfully."
+    );
+
+    contactForm.reset();
+
+});
+
+</script>
+
+
+</body>
+</html>
